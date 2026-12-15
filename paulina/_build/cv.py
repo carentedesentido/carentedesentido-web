@@ -18,7 +18,7 @@ CV = {
         ("Fundadora y directora", "Carente de Sentido · Agencia de comunicación", [
             "Gestión de 12 cuentas de Instagram como Community Manager, Social Media Manager, especialista en Paid Media y Project Manager.",
             "Campañas para lanzar productos, viajes y carreras; gestión de proyectos de personas con reconocimiento público en redes.",
-            "Caso Recanto Turismo: de 11.641 a 28.559 seguidores (+145%) e interacciones ×12; hoy es la agencia de turismo más seguida de Santa Fe.",
+            "Caso Recanto Turismo: de 14.000 a 30.000 seguidores en 11 meses (cuenta activa desde 2013) e interacciones ×12; hoy es la agencia de turismo más seguida de Santa Fe.",
             "Redacción de artículos de divulgación en Gaceta de Sentido y LinkedIn.",
         ]),
         ("Voluntaria · Área de comunicación", "Youth Diplomats (parte de Kairos)", [
@@ -53,7 +53,7 @@ CV = {
         ("Founder and Director", "Carente de Sentido · Communication agency", [
             "Management of 12 Instagram accounts as Community Manager, Social Media Manager, Paid Media specialist and Project Manager.",
             "Campaigns to launch products, trips and degree programmes; project management for public figures on social media.",
-            "Recanto Turismo case: from 11,641 to 28,559 followers (+145%) and 12× engagement; now the most-followed travel agency in Santa Fe.",
+            "Recanto Turismo case: from 14,000 to 30,000 followers in 11 months (account active since 2013) and 12× engagement; now the most-followed travel agency in Santa Fe.",
             "Explanatory articles published on Gaceta de Sentido and LinkedIn.",
         ]),
         ("Volunteer · Communication team", "Youth Diplomats (part of Kairos)", [
