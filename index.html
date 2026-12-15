@@ -28,7 +28,7 @@ summary::-webkit-details-marker{display:none}
 details[open] summary .v{display:none}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #E8A9C4;outline-offset:3px}
 #nl-thanks:not([hidden]){display:flex}
-@media (max-width:700px){body>div>header{position:static!important}}
+@media (max-width:700px){body>div>header{position:static!important}.hero-video{max-width:300px!important}}
 </style>
 </head>
 <body>
@@ -52,7 +52,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 </header>
 
 <section id="inicio" style="background: #1E1F23; color: #F5F4F0">
-<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 112px; display: flex; flex-direction: column; gap: 32px">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <p style="margin: 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #E8A9C4; font-weight: 600">Marketing · Redes sociales · Lectura de contexto</p>
 <h1 style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 1.02; font-weight: 700; letter-spacing: -2px; max-width: 980px">Marketing con contexto.</h1>
 <p style="margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.5; max-width: 760px; color: #D9D8D3">Estrategia y gestión de redes para marcas que quieren posicionarse con identidad propia. Leemos lo social, lo político y lo cultural antes de comunicar, para que tu marca diga lo que quiere decir en el momento justo.</p>
@@ -60,6 +61,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <a href="#contacto" style="background: #E8A9C4; color: #1E1F23; text-decoration: none; font-weight: 600; padding: 16px 28px; font-size: 16px">Agendá una llamada</a>
 <a href="#servicios" style="border: 1.5px solid #F5F4F0; color: #F5F4F0; text-decoration: none; font-weight: 500; padding: 16px 28px; font-size: 16px">Ver servicios</a>
 </div>
+</div>
+<figure class="hero-video" style="margin: 0 auto; flex: 0 1 340px; min-width: 0; width: 100%; max-width: 340px; position: relative">
+<video id="hero-video" src="video/detras-de-escena.mp4" poster="img/detras-de-escena-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Detrás de escena: el equipo de Carente de Sentido grabando contenido con clientes" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #27282D; border: 1.5px solid #E8A9C4"></video>
+<button id="hero-video-toggle" type="button" aria-label="Pausar video" style="position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(30,31,35,.75); color: #F5F4F0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></button>
+<figcaption style="margin-top: 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #B9B8B3">Detrás de escena</figcaption>
+</figure>
+<script>
+(function(){
+  var v=document.getElementById('hero-video'),b=document.getElementById('hero-video-toggle');
+  if(!v||!b)return;
+  var play='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>',pause=b.innerHTML;
+  function sync(){var p=v.paused;b.innerHTML=p?play:pause;b.setAttribute('aria-label',p?'Reproducir video':'Pausar video');}
+  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}catch(e){}
+  b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+})();
+</script>
 </div>
 </section>
 
