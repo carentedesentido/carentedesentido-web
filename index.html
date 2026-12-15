@@ -28,7 +28,8 @@ summary::-webkit-details-marker{display:none}
 details[open] summary .v{display:none}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #E8A9C4;outline-offset:3px}
 #nl-thanks:not([hidden]){display:flex}
-@media (max-width:700px){body>div>header{position:static!important}.hero-video{max-width:300px!important}}
+#hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}#hero-slides img.on{opacity:1}@media (prefers-reduced-motion:reduce){#hero-slides img{transition:none}}
+@media (max-width:700px){body>div>header{position:static!important}.hero-slides{max-width:320px!important}}
 </style>
 </head>
 <body>
@@ -62,20 +63,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <a href="#servicios" style="border: 1.5px solid #F5F4F0; color: #F5F4F0; text-decoration: none; font-weight: 500; padding: 16px 28px; font-size: 16px">Ver servicios</a>
 </div>
 </div>
-<figure class="hero-video" style="margin: 0 auto; flex: 0 1 340px; min-width: 0; width: 100%; max-width: 340px; position: relative">
-<video id="hero-video" src="video/detras-de-escena.mp4" poster="img/detras-de-escena-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Detrás de escena: el equipo de Carente de Sentido grabando contenido con clientes" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #27282D; border: 1.5px solid #E8A9C4"></video>
-<button id="hero-video-toggle" type="button" aria-label="Pausar video" style="position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(30,31,35,.75); color: #F5F4F0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></button>
-<figcaption style="margin-top: 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #B9B8B3">Detrás de escena</figcaption>
+<figure class="hero-slides" style="margin: 0 auto; flex: 0 1 380px; min-width: 0; width: 100%; max-width: 380px; position: relative">
+<div id="hero-slides" aria-roledescription="carrusel" aria-label="El equipo trabajando" style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #27282D; border: 1.5px solid #E8A9C4">
+<img src="img/equipo/equipo-4.jpg" alt="El equipo revisando el encuadre durante una sesión" width="800" height="1000" decoding="async" fetchpriority="high" class="on">
+<img src="img/equipo/equipo-3.jpg" alt="Rodaje con cámara y estabilizador en la calle" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-2.jpg" alt="Grabación con celular en el local de Blossom" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-9.jpg" alt="Grabación de producto en una peluquería" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-6.jpg" alt="Cámara en trípode cubriendo un evento" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-8.jpg" alt="Cobertura del evento MKT IA Santa Fe 2025" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-1.jpg" alt="Sesión de fotos en exterior frente a una pared de ladrillos" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-5.jpg" alt="Grabación con celular en una terraza" width="800" height="1000" decoding="async">
+<img src="img/equipo/equipo-7.jpg" alt="Registro con celular de una charla" width="800" height="1000" decoding="async">
+</div>
+<button id="hero-slides-toggle" type="button" aria-label="Pausar imágenes" style="position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(30,31,35,.75); color: #F5F4F0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg></button>
+<figcaption style="margin-top: 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #B9B8B3">El equipo, en rodaje</figcaption>
 </figure>
 <script>
 (function(){
-  var v=document.getElementById('hero-video'),b=document.getElementById('hero-video-toggle');
-  if(!v||!b)return;
+  var box=document.getElementById('hero-slides'),b=document.getElementById('hero-slides-toggle');
+  if(!box||!b)return;
+  var imgs=box.querySelectorAll('img'),i=0,t=null;
   var play='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>',pause=b.innerHTML;
-  function sync(){var p=v.paused;b.innerHTML=p?play:pause;b.setAttribute('aria-label',p?'Reproducir video':'Pausar video');}
-  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}catch(e){}
-  b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});
-  v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+  function next(){imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');}
+  function start(){if(!t)t=setInterval(next,4000);b.innerHTML=pause;b.setAttribute('aria-label','Pausar imágenes');}
+  function stop(){clearInterval(t);t=null;b.innerHTML=play;b.setAttribute('aria-label','Reproducir imágenes');}
+  b.addEventListener('click',function(){t?stop():start();});
+  var reduce=false;try{reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  reduce?stop():start();
 })();
 </script>
 </div>
@@ -528,6 +542,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 </li>
 
 </ol>
+</div>
+</section>
+
+<section id="detras-de-escena" aria-label="Detrás de escena" style="background: #1E1F23; color: #F5F4F0">
+<div style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: #E8A9C4">Detrás de escena</p>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: -1px">El contenido se hace en el lugar.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #D9D8D3">Planificamos, escribimos los guiones y salimos a grabar con cada marca: en sus locales, en la calle y en sus eventos. Cámara, estabilizador y celular, siempre con las personas que le dan vida a cada proyecto.</p>
+</div>
+<figure style="margin: 0 auto; flex: 0 1 320px; min-width: 0; width: 100%; max-width: 320px; position: relative">
+<video id="bts-video" src="video/detras-de-escena.mp4" poster="img/detras-de-escena-poster.jpg" muted loop playsinline preload="none" aria-label="Video detrás de escena: el equipo grabando contenido con clientes" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #27282D; border: 1.5px solid #E8A9C4"></video>
+<button id="bts-toggle" type="button" aria-label="Reproducir video" style="position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(30,31,35,.75); color: #F5F4F0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></button>
+</figure>
+<script>
+(function(){
+  var v=document.getElementById('bts-video'),b=document.getElementById('bts-toggle');
+  if(!v||!b)return;
+  var play=b.innerHTML,pause='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>';
+  function sync(){b.innerHTML=v.paused?play:pause;b.setAttribute('aria-label',v.paused?'Reproducir video':'Pausar video');}
+  var user=false,reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  b.addEventListener('click',function(){user=true;v.paused?v.play():v.pause();});
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(user)return;if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+})();
+</script>
 </div>
 </section>
 
